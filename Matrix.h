@@ -17,8 +17,8 @@ protected:
     long rows;
     long columns;
     std::tuple<int,int> dimensions;
-    int det2x2() const {
-        int deter= (data[0][0]*data[1][1])-(data[0][1]*data[1][0]);
+    double det2x2() const {
+        double deter= (data[0][0]*data[1][1])-(data[0][1]*data[1][0]);
         return deter;
     }
     Matrix deleterow(int rowindex) const {
@@ -139,8 +139,8 @@ public:
         }
         return Matrix(x);
 }
-    int det() const {
-        int dettotal=0;
+    double det() const {
+        double dettotal=0;
         if (dimensions == std::make_tuple(1,1))
         {return data[0][0];}
         if (dimensions == std::make_tuple(2,2)) {
@@ -151,10 +151,10 @@ public:
         }
         for (int i=0;i<columns;i++) {
             Matrix matrix= *this;
-            int mult=matrix[0][i]*pow(-1,i+2);
+            double mult=matrix[0][i]*pow(-1,i+2);
             matrix=matrix.deleterow(0);
             matrix=matrix.deletecolumn(i);
-            int det=matrix.det();
+            double det=matrix.det();
             dettotal += det*mult;
 
         }
